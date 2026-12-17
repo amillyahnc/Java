@@ -22,6 +22,8 @@ class Main {
     sub2[3] = '\u009F';  // Diamond
     
     String file = Input.readFile("Original.txt");
+    String r1 = encode(file);
+    print(r1);
     String encodedMsg = subEncryption(file,sub,sub2);
     Input.writeFile("Encode.txt",encodedMsg);
 
@@ -61,5 +63,21 @@ class Main {
     return (int)(Math.random()*range+lower);
   }
 
+
+
+/*below is new info */
+String encode( String txt){
+    String bld="";
+    int ascii = 0;
+    char ch;
+    for(int x = 0; x<= txt.length( )-1; x++){
+      ch = txt.charAt(x);
+      ascii = (int)ch;
+      ascii += 2;
+      ch = (char)ascii;
+      bld += ch;
+    }
+    return bld;
 }
 
+}
